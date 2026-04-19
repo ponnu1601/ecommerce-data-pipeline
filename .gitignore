@@ -1,0 +1,35 @@
+# Environment variables
+.env
+
+# Python cache
+__pycache__/
+*.pyc
+*.pyo
+*.egg-info/
+venv/
+env/
+*.so
+
+# dbt
+dbt/ecommerce_dbt/target/
+dbt/ecommerce_dbt/logs/
+dbt/ecommerce_dbt/dbt_packages/
+dbt/ecommerce_dbt/.user.yml
+
+# Prefect
+.prefect/
+
+# Jupyter Notebooks
+.ipynb_checkpoints/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+.DS_Store
+
+# Data files (if any)
+*.csv
+*.xlsx
+*.db
+*.sqlite

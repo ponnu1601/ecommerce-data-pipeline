@@ -1,0 +1,72 @@
+version: 2
+
+sources:
+  - name: raw
+    database: ECOMMERCE
+    schema: RAW
+    tables:
+      - name: RAW_PRODUCTS
+      - name: RAW_USERS
+      - name: RAW_ORDERS
+
+models:
+  - name: stg_products
+    description: "Cleaned and type-cast product data from Fake Store API"
+    columns:
+      - name: product_id
+        description: "Unique product identifier"
+        tests:
+          - unique
+          - not_null
+      - name: price
+        description: "Product price"
+        tests:
+          - not_null
+      - name: category
+        description: "Product category"
+        tests:
+          - not_null
+
+  - name: stg_users
+    description: "Cleaned and type-cast user data from Fake Store API"
+    columns:
+      - name: user_id
+        description: "Unique user identifier"
+        tests:
+          - unique
+          - not_null
+      - name: email
+        description: "User email address"
+        tests:
+          - not_null
+
+  - name: stg_orders
+    description: "Cleaned and type-cast order data from data generator"
+    columns:
+      - name: order_id
+        description: "Unique order identifier"
+        tests:
+          - unique
+          - not_null
+      - name: user_id
+        description: "Reference to user who placed the order"
+        tests:
+          - not_null
+      - name: product_id
+        description: "Reference to product ordered"
+        tests:
+          - not_null
+      - name: quantity
+        description: "Quantity ordered"
+        tests:
+          - not_null
+      - name: revenue
+        description: "Calculated revenue for the order"
+        tests:
+          - not_null
+      - name: status
+        description: "Order status"
+        tests:
+          - not_null
+          - accepted_values:
+              values: ['pending', 'shipped', 'delivered']

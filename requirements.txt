@@ -1,0 +1,13 @@
+dbt-core==1.11.7
+dbt-snowflake==1.11.3
+groq==1.1.2
+pandas==3.0.2
+plotly==6.6.0
+prefect==3.0.0
+prophet==1.3.0
+python-dotenv==1.2.2
+requests==2.33.1
+scikit-learn==1.8.0
+snowflake-connector-python==4.3.0
+snowflake-snowpark-python==1.47.0
+streamlit==1.55.0
